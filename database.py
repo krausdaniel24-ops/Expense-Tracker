@@ -1,0 +1,31 @@
+import sqlite3
+
+conn = sqlite3.connect("database.db")
+cursor = conn.cursor()
+
+
+def init_db():
+    """Create the database at any computer."""
+    # Opens the file 'database.sql'
+    with open("database.sql") as file:
+        # Read the text from the file
+        sql = file.read()
+    # Run the SQL commands
+    cursor.executescript(sql)
+    # Save the changes
+    conn.commit()
+
+init_db()
+
+
+def add_person(name, balance):
+    """Add a person and the balance of the person."""
+    cursor.execute("INSERT INTO Persons (Name, Balance) VALUES (?, ?)", (name, balance))
+    conn.commit()
+
+
+def add_expenses(person_id, description, amount):
+    """Add the description of the amount to the database."""
+    cursor.execute("INSERT INTO Expenses (PersonID, Description, Amount) VALUES (?, ?, ?)", (person_id, description, amount))
+    conn.commit()
+
