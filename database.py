@@ -24,6 +24,13 @@ def add_person(name, balance):
     conn.commit()
 
 
+def get_person_id(name):
+    """Return the ID of the person with this name."""
+    cursor.execute("SELECT ID FROM Persons WHERE Name = ?", (name, ))
+    person = cursor.fetchall()
+    return person[0][0]
+
+
 def add_expenses(person_id, description, amount):
     """Add the description of the amount to the database."""
     cursor.execute("INSERT INTO Expenses (PersonID, Description, Amount) VALUES (?, ?, ?)", (person_id, description, amount))
@@ -39,9 +46,8 @@ def show_expenses(person_id):
     amount = cursor.fetchall()
 
     for row in person:
-        print("Name:", row[0], "Balance:", row[1], end=" ")
+        print("Name:", row[0], "Balance:", row[1],)
 
     for row in amount:
         print("Amount:", row[0], "Description:", row[1])
 
-show_expenses(1)
