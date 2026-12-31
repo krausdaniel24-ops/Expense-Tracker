@@ -28,6 +28,8 @@ def get_person_id(name):
     """Return the ID of the person with this name."""
     cursor.execute("SELECT ID FROM Persons WHERE Name = ?", (name, ))
     person = cursor.fetchall()
+    if person == []:
+        return None
     return person[0][0]
 
 
